@@ -16,6 +16,11 @@ const colores = [
 export default function useColorDeBarras() {
   useEffect(() => {
     let actual = '';
+    // Safari 26 toma el color de un elemento fijo pegado al borde superior.
+    const franja = document.createElement('div');
+    franja.setAttribute('aria-hidden', 'true');
+    franja.className = 'franjaSuperior';
+    document.body.appendChild(franja);
     const pintar = () => {
       const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const [, color] = alFinal
@@ -25,6 +30,7 @@ export default function useColorDeBarras() {
       actual = color;
       document.documentElement.style.backgroundColor = color;
       document.body.style.backgroundColor = color;
+      franja.style.backgroundColor = color;
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
     };
     window.addEventListener('scroll', pintar, { passive: true });
@@ -33,6 +39,7 @@ export default function useColorDeBarras() {
     return () => {
       window.removeEventListener('scroll', pintar);
       window.removeEventListener('resize', pintar);
+      franja.remove();
       document.documentElement.style.backgroundColor = '';
       document.body.style.backgroundColor = '';
     };
