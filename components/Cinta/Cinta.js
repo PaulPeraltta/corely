@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import s from './Cinta.module.css';
 
 const servicios = [
@@ -41,6 +41,7 @@ function Isotipo() {
 export default function Cinta() {
   const bandaRef = useRef(null);
   const cintaRef = useRef(null);
+  const [pausada, setPausada] = useState(false);
 
   useEffect(() => {
     const banda = bandaRef.current;
@@ -106,9 +107,10 @@ export default function Cinta() {
     };
   }, []);
 
+  /* Un clic o toque la detiene; otro la reanuda. */
   return (
-    <div aria-hidden="true" className={s.banda} ref={bandaRef}>
-      <div className={s.cinta} ref={cintaRef}>
+    <div aria-hidden="true" className={s.banda} ref={bandaRef} onClick={() => setPausada((p) => !p)}>
+      <div className={s.cinta} ref={cintaRef} style={pausada ? { animationPlayState: 'paused' } : undefined}>
         {[0, 1].map((copia) => (
           <div key={copia} className={s.grupo}>
             {servicios.map((texto) => (

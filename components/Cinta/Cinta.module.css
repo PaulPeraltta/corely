@@ -3,6 +3,9 @@
   border-top: 1px solid var(--lila);
   padding: 22px 0;
   overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cinta {
