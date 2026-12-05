@@ -2,7 +2,7 @@
   background: var(--t6);
   color: var(--blanco);
   border-radius: 48px 48px 0 0;
-  padding-bottom: 32px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
 }
 .anilloGrande {
   width: 520px;
@@ -140,7 +140,7 @@
 .pasos { display: none; }
 
 @media (max-width: 760px) {
-  section.contacto:global(#contacto) { padding-bottom: 20px; border-radius: 32px 32px 0 0; }
+  section.contacto:global(#contacto) { padding-bottom: calc(20px + env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; }
   .corte { margin-top: 32px; padding-top: 32px; padding-bottom: 22px; }
   .escritorio { display: none; }
   .pasos { display: flex; flex-wrap: wrap; margin-top: 24px; }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Logo from '@/components/Logo/Logo';
 import useScrollSuave from '@/hooks/useScrollSuave';
+import useColorDeBarras from '@/hooks/useColorDeBarras';
 import s from './Encabezado.module.css';
 
 const enlaces = [
@@ -17,6 +18,7 @@ export default function Encabezado() {
   const [oscura, setOscura] = useState(false);
   const botonMenu = useRef(null);
   useScrollSuave();
+  useColorDeBarras();
 
   /* Violeta sobre las secciones claras; blanca sobre el inicio y el cierre. */
   useEffect(() => {

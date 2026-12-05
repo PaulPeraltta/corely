@@ -32,6 +32,9 @@ export const metadata = {
   },
 };
 
+// Permite que la página llegue hasta los bordes del iPhone.
+export const viewport = { viewportFit: 'cover' };
+
 export default function RootLayout({ children }) {
   return (
     <html lang="es-AR" className={`${lexend.variable} ${dm.variable} ${fraunces.variable}`}>

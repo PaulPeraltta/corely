@@ -3,7 +3,7 @@
 .salto:focus { transform: none; }
 :global(.pagina) :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--blanco); outline-offset: 1px; box-shadow: 0 0 0 5px var(--t6); }
 :global(.pagina) :global(main) :is(a, button, input, textarea) { scroll-margin-top: 90px; }
-.marco { padding: 16px 4% 0; position: relative; }
+.marco { padding: max(16px, env(safe-area-inset-top)) 4% 0; position: relative; }
 .barra { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: 99px; padding: 10px 12px 10px 22px; background: var(--blanco); color: var(--negro); outline: 3px solid var(--lila); transition: background-color .35s, color .35s; }
 .logo { position: relative; display: flex; align-items: center; }
 .logo img { transition: opacity .35s; }
