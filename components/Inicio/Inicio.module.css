@@ -285,3 +285,7 @@
     top: 238px;
   }
 }
+
+/* PRUEBA opción B (ver hooks/usePruebaBordesIOS.js) */
+:global(html[data-prueba-bordes]) .heroe { padding-top: 226px; min-height: calc(100svh + 90px); }
+:global(html[data-prueba-bordes]) .aroFondo { margin-top: 90px; }
