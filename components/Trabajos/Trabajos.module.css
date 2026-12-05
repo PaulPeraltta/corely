@@ -190,3 +190,10 @@
 @media (max-width: 760px) {
   :global(html[data-p2]) .cab { position: relative; top: auto; }
 }
+
+/* Prueba ?p=3 (temporal) */
+@media (max-width: 760px) {
+  :global(html[data-p3]) .cab { position: relative; top: auto; margin-bottom: 0; }
+  :global(html[data-p3]) .mazo .pila { margin-top: 24px; gap: 16px; }
+  :global(html[data-p3]) .pila > .tarjeta:nth-child(n) { position: relative; top: auto; margin: 0; }
+}
