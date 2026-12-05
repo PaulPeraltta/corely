@@ -1,61 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* Base compartida. Los estilos propios de cada sección van en su módulo. */
 :root {
-  --primary: #6D44FB;
-  --primary-dark: #5530e8;
+  /* marca */
+  --violeta: #6D44FB;
+  --crema: #F8F9F0;
+  --blanco: #FFFFFF;
   --lila: #9997F7;
-  --cream: #F8F9F0;
-  --white: #FFFFFF;
-  --black: #0A0A0F;
-  --gray: #7a7a8a;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --negro: #000000;
+  /* tonos de apoyo */
+  --t1: #F0ECFF;
+  --t2: #DAD0FE;
+  --t3: #B6A2FD;
+  --t4: #5233BC;
+  --t5: #3C258A;
+  --t6: #261858;
+
+  --titulo: var(--font-lexend), sans-serif;
+  --texto: var(--font-dm), sans-serif;
+  --acento: var(--font-fraunces), serif;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Sin box-sizing global: así las medidas del prototipo se copian tal cual. */
+body { margin: 0; background: var(--crema); color: var(--negro); font-family: var(--texto); }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; margin: 0; letter-spacing: -.015em; }
+em { font-family: var(--acento); font-style: italic; font-weight: 600; }
+
+.pagina { overflow: hidden; overflow: clip; }
+.h2 { font-size: clamp(34px, 4vw, 52px); line-height: 1.08; }
+.w { max-width: 1140px; margin: 0 auto; position: relative; z-index: 2; }
+.flex { display: flex; flex-wrap: wrap; gap: 24px; }
+.card { border-radius: 24px; padding: 28px; box-sizing: border-box; }
+.ring, .dot { position: absolute; border-radius: 50%; box-sizing: border-box; }
+
+/* espacio de secciones: arriba deja lugar a la barra */
+.sec { position: relative; padding: 96px 6%; overflow: hidden; }
+section#problema, section#ayuda, section#trabajos, section#proceso, section#contacto { padding-top: 108px; }
+section#problema, section#ayuda, section#trabajos, section#proceso { padding-bottom: 72px; }
+@media (max-width: 760px) {
+  .sec { padding-top: 48px; padding-bottom: 48px; }
+  section#problema, section#ayuda, section#trabajos, section#proceso, section#contacto { padding-top: 92px; }
+  section#problema, section#ayuda, section#trabajos, section#proceso { padding-bottom: 28px; }
 }
 
-body {
-  font-family: var(--font-body);
-  background: var(--white);
-  color: var(--black);
-  overflow-x: hidden;
-  cursor: default;
-  min-height: 100dvh;
-}
+/* botones */
+.pill { display: inline-block; border-radius: 99px; padding: 14px 28px; font: 700 16px var(--texto); border: 2px solid transparent; cursor: pointer; transition: background-color .25s; }
+.pill[data-btn="claro"]:hover, .pill[data-btn="claro"]:focus-visible { background: var(--t2) !important; }
+.pill[data-btn="indigo"]:hover, .pill[data-btn="indigo"]:focus-visible { background: var(--t4) !important; }
+.pill[data-btn="borde"]:hover, .pill[data-btn="borde"]:focus-visible { background: var(--t4); }
 
-/* ── section-label y section-title (compartidas entre secciones) ── */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 1.25rem;
-}
-.section-label::before {
-  content: '';
-  width: 24px;
-  height: 1.5px;
-  background: var(--primary);
-  display: block;
-}
-.section-title {
-  font-family: var(--font-lexend);
-  font-weight: 400;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 1.5rem;
-}
+/* entrada */
+.in { animation: sube .8s both; }
+.d1 { animation-delay: .12s; }
+.d2 { animation-delay: .24s; }
+.d3 { animation-delay: .36s; }
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
