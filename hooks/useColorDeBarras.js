@@ -19,6 +19,7 @@ export default function useColorDeBarras() {
     const prueba = new URLSearchParams(window.location.search).get('p');
     if (prueba === '2') document.documentElement.dataset.p2 = '';
     if (prueba === '3') document.documentElement.dataset.p3 = '';
+    if (prueba === '5') Object.assign(document.documentElement.dataset, { p3: '', p5: '' });
     if (prueba === '1') return;
     let actual = '';
     const pintar = () => {

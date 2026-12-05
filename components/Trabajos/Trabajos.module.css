@@ -205,3 +205,21 @@
   .mazo[data-apilado] .pila > .tarjeta:nth-child(2) { z-index: 1; }
   .mazo[data-apilado] .pila > .tarjeta:nth-child(3) { z-index: 2; }
 }
+
+/* Prueba ?p=5 (temporal): cada tarjeta aparece y se desvanece con el scroll, sin nada fijo. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :global(html[data-p5]) .pila > .tarjeta:nth-child(n) {
+      animation: relevo linear both;
+      animation-timeline: view(block 90px 0px);
+      transition: none;
+    }
+  }
+}
+
+@keyframes relevo {
+  entry 0% { opacity: 0; transform: scale(.9); }
+  entry 75% { opacity: 1; transform: none; }
+  exit 5% { opacity: 1; transform: none; }
+  exit 75% { opacity: 0; transform: scale(.9); }
+}
