@@ -61,3 +61,9 @@ section#problema, section#ayuda, section#trabajos, section#proceso { padding-bot
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Apilado de Trabajos en celular (hooks/useApilado.js). */
+@keyframes apilar {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--recorrido, 0px)); }
+}
