@@ -42,6 +42,7 @@ export default function Cinta() {
   const bandaRef = useRef(null);
   const cintaRef = useRef(null);
   const [pausada, setPausada] = useState(false);
+  const soltar = () => setPausada(false);
 
   useEffect(() => {
     const banda = bandaRef.current;
@@ -107,9 +108,10 @@ export default function Cinta() {
     };
   }, []);
 
-  /* Un clic o toque la detiene; otro la reanuda. */
+  /* Se detiene solo mientras se mantiene apretada (clic o dedo). */
   return (
-    <div aria-hidden="true" className={s.banda} ref={bandaRef} onClick={() => setPausada((p) => !p)}>
+    <div aria-hidden="true" className={s.banda} ref={bandaRef} onPointerDown={(e) => { if (e.button === 0) setPausada(true); }}
+      onPointerUp={soltar} onPointerLeave={soltar} onPointerCancel={soltar} onContextMenu={soltar}>
       <div className={s.cinta} ref={cintaRef} style={pausada ? { animationPlayState: 'paused' } : undefined}>
         {[0, 1].map((copia) => (
           <div key={copia} className={s.grupo}>
