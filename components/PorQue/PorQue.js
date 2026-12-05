@@ -212,6 +212,8 @@ function Motivos({ movil = false }) {
             data-indice={i}
             data-abierta={abierta}
             aria-expanded={abierta}
+            aria-label={titulo}
+            aria-describedby={abierta ? `motivo-${movil ? 'movil' : 'escritorio'}-${i}` : undefined}
             style={caja ? { left: caja.x, top: caja.y, width: caja.w, height: caja.h } : undefined}
             onClick={() => setActiva(movil && abierta ? -1 : i)}
             onFocus={movil ? undefined : () => setActiva(i)}
@@ -220,6 +222,7 @@ function Motivos({ movil = false }) {
             {movil ? <b>{titulo}</b> : titulo}
             <span
               className={styles.detalle}
+              id={`motivo-${movil ? 'movil' : 'escritorio'}-${i}`}
               aria-hidden={!abierta}
               style={caja ? { width: movil ? (i === 4 ? ancho - 28 : medidaDetalle) : (abierta ? caja.w - 52 : 0) } : undefined}
             >
@@ -246,7 +249,7 @@ export default function PorQue() {
     <>
       <h2 className="h2">
         <em>Por qué</em>
-        <Logo color="blanco" width={190} className={styles.logo} unoptimized />
+        <Logo color="blanco" width={190} className={styles.logo} loading="lazy" unoptimized />
       </h2>
       <Motivos movil />
       <Motivos />

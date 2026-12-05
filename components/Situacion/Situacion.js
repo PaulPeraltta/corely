@@ -81,11 +81,12 @@ export default function Situacion() {
                     className={`pill ${s.btn}`}
                     onClick={(e) => elegir(i, open, e)}
                     aria-pressed={open}
+                    aria-controls={`situacion-movil-${i} situacion-escritorio-${i}`}
                   >
                     <span>{item.text}</span>
                     <span className={s.sig} aria-hidden="true" />
                   </button>
-                  <div className={s.sol}>
+                  <div id={`situacion-movil-${i}`} className={s.sol} aria-hidden={!open}>
                     <div>
                       <div className={s.adentro}>
                         <span className={s.serv}>{item.service}</span>
@@ -102,7 +103,7 @@ export default function Situacion() {
             <div aria-hidden="true" className={`ring ${s.aro}`} />
             <div className={s.rtas}>
               {problemas.map((item, i) => (
-                <div key={item.text} className={`${s.rta} ${i === estado.q ? s.on : ''}`}>
+                <div key={item.text} id={`situacion-escritorio-${i}`} className={`${s.rta} ${i === estado.q ? s.on : ''}`} aria-hidden={i !== estado.q}>
                   <span className={s.etiqueta}>{item.service}</span>
                   <h3 className={s.rtaTitulo}>{item.title}</h3>
                   <p className={s.rtaTexto}>{item.body}</p>

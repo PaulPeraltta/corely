@@ -5,7 +5,7 @@ export default function Pie() {
   return (
     <footer className={styles.pie}>
       <div className={styles.enlaces}>
-        <Logo color="blanco" width={210} className={styles.logo} unoptimized />
+        <Logo color="blanco" width={210} className={styles.logo} loading="lazy" unoptimized />
         <nav aria-label="Pie de página">
           <a href="https://www.instagram.com/corely.studio/">Instagram</a>
           <a href="mailto:studiocorely@gmail.com">Email</a>

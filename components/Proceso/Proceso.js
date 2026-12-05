@@ -61,10 +61,10 @@ function Linea() {
   }, []);
 
   return (
-    <ol className={styles.linea} ref={lista} style={{ '--via': medidas.alto + 'px', '--avance': medidas.avance + 'px' }}>
+    <ol role="list" className={styles.linea} ref={lista} style={{ '--via': medidas.alto + 'px', '--avance': medidas.avance + 'px' }}>
       {etapas.map(([titulo, detalle], i) => (
         <li key={titulo} className={styles.etapa} data-visible={i < medidas.visibles} ref={nodo => { filas.current[i] = nodo; }}>
-          <span className={styles.numero}>{String(i + 1).padStart(2, '0')}</span>
+          <span className={styles.numero} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div><h3>{titulo}</h3><p>{detalle}</p></div>
         </li>
       ))}
@@ -102,12 +102,20 @@ export default function Proceso() {
         <Linea />
         <div className={styles.pasos}>
           {etapas.map(([titulo, detalle], i) => (
-            <button type="button" key={titulo} className={styles.paso} aria-pressed={i === activa} onClick={() => setActiva(i)}>
-              <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+            <button
+              type="button"
+              key={titulo}
+              className={styles.paso}
+              aria-pressed={i === activa}
+              aria-label={`${i + 1}. ${titulo}`}
+              aria-describedby={i === activa ? `proceso-detalle-${i}` : undefined}
+              onClick={() => setActiva(i)}
+            >
+              <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span className={styles.nombre}>{titulo}</span>
               {i === activa && (
                 <>
-                  <span className={styles.detalle}>{detalle}</span>
+                  <span className={styles.detalle} id={`proceso-detalle-${i}`}>{detalle}</span>
                   <span className={styles.barra} aria-hidden="true"><span /></span>
                 </>
               )}

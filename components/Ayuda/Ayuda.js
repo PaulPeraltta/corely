@@ -17,15 +17,15 @@ export default function Ayuda() {
         </p>
         <div className={`${s.vista} ${tab === 1 ? s.segunda : ''}`}>
           <div className={s.pestanas} role="group" aria-label="Elegí qué ver">
-            <button type="button" aria-pressed={tab !== 1} onClick={() => setTab(0)}>
+            <button type="button" aria-pressed={tab !== 1} aria-controls="ayuda-marketing" onClick={() => setTab(0)}>
               Que te encuentren
             </button>
-            <button type="button" aria-pressed={tab === 1} onClick={() => setTab(1)}>
+            <button type="button" aria-pressed={tab === 1} aria-controls="ayuda-web" onClick={() => setTab(1)}>
               Que te entiendan
             </button>
           </div>
           <div className={`flex ${s.dos}`}>
-            <div className={`card ${s.tarjeta} ${s.marketing}`}>
+            <div id="ayuda-marketing" className={`card ${s.tarjeta} ${s.marketing}`}>
               <div aria-hidden="true" className={`ring ${s.aro} ${s.aroMarketing}`} />
               <h3 className={s.cardTitulo}>
                 Que te <em>encuentren</em>
@@ -39,7 +39,7 @@ export default function Ayuda() {
                 <li>Publicidad en Meta (adicional)</li>
               </ul>
             </div>
-            <div className={`card ${s.tarjeta} ${s.web}`}>
+            <div id="ayuda-web" className={`card ${s.tarjeta} ${s.web}`}>
               <div aria-hidden="true" className={`ring ${s.aro} ${s.aroWeb}`} />
               <h3 className={s.cardTitulo}>
                 Que te <em>entiendan</em>

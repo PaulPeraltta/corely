@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="pagina" id="top">
       <Encabezado />
-      <main>
+      <main id="contenido">
         <div id="portada" style={{ background: 'var(--violeta)' }}>
           <Inicio />
           <Cinta />

@@ -70,7 +70,8 @@ export default function Formulario() {
   const [textoAvanzar, setTextoAvanzar] = useState('Siguiente');
   const campos = useRef({});
   const campoMovil = useRef(null);
-  const botonAvanzar = useRef(null);
+  const tituloPaso = useRef(null);
+  const enfocarPaso = useRef(false);
   const enviarEnCurso = useRef(false);
   const ultimoPaso = pasos.length - 1;
   const actual = pasos[paso];
@@ -90,6 +91,12 @@ export default function Formulario() {
     const timer = setTimeout(() => setTextoAvanzar(destinoAvanzar), animar ? 220 : 0);
     return () => clearTimeout(timer);
   }, [destinoAvanzar, fallo, textoAvanzar]);
+
+  useEffect(() => {
+    if (!enfocarPaso.current) return;
+    enfocarPaso.current = false;
+    tituloPaso.current?.focus({ preventScroll: true });
+  }, [paso, estado]);
 
   function editar(campo, valor) {
     setDatos(anterior => ({ ...anterior, [campo]: valor }));
@@ -115,6 +122,7 @@ export default function Formulario() {
 
     setError(null);
     if (movil && paso < ultimoPaso) {
+      enfocarPaso.current = true;
       setAtras(false);
       setPaso(paso + 1);
       return;
@@ -125,6 +133,7 @@ export default function Formulario() {
     setEnlaceCorreo(correo(limpios));
     try {
       await enviarConsulta(limpios);
+      enfocarPaso.current = movil;
       setEstado(movil ? 'gracias' : 'enviado');
     } catch {
       setEstado('fallo');
@@ -135,10 +144,10 @@ export default function Formulario() {
   }
 
   function volver() {
+    enfocarPaso.current = true;
     setAtras(true);
     setError(null);
     setPaso(i => i - 1);
-    if (paso === 1) botonAvanzar.current?.focus();
   }
 
   function opcionesNecesidad(movil) {
@@ -167,8 +176,9 @@ export default function Formulario() {
         className={styles.hueco}
         name={campo}
         aria-label={etiqueta}
+        required
         aria-invalid={invalido || undefined}
-        aria-describedby={invalido ? 'error-consulta' : campo === 'negocio' ? 'ayuda-negocio' : undefined}
+        aria-describedby={[campo === 'negocio' && 'ayuda-negocio', invalido && 'error-consulta'].filter(Boolean).join(' ') || undefined}
         placeholder={placeholder}
         autoComplete={autoComplete}
         type={type}
@@ -182,9 +192,9 @@ export default function Formulario() {
   const errorMovil = error?.movil && error.campo === actual.campo;
   const propsMovil = {
     name: actual.campo,
-    'aria-label': actual.placeholder,
+    'aria-label': actual.etiqueta,
     'aria-invalid': errorMovil || undefined,
-    'aria-describedby': errorMovil ? 'error-consulta-movil' : actual.campo === 'negocio' ? 'ayuda-negocio-movil' : undefined,
+    'aria-describedby': [actual.campo === 'negocio' && 'ayuda-negocio-movil', errorMovil && 'error-consulta-movil'].filter(Boolean).join(' ') || undefined,
     placeholder: actual.placeholder,
     value: datos[actual.campo],
     onChange: evento => editar(actual.campo, evento.target.value),
@@ -244,7 +254,7 @@ export default function Formulario() {
         <div className={styles.progreso} aria-hidden="true">
           {pasos.map(({ campo }, i) => <i key={campo} data-completo={i <= paso} />)}
         </div>
-        <div className={styles.caja} data-atras={atras} aria-live="polite">
+        <div className={styles.caja} data-atras={atras}>
           {fallo ? (
             <div className={styles.pantalla} role="alert">
               <Anillo />
@@ -254,13 +264,13 @@ export default function Formulario() {
             </div>
           ) : estado === 'gracias' ? (
             <div className={styles.pantalla}>
-              <h3>¡Gracias!</h3>
+              <h3 tabIndex={-1} ref={tituloPaso}>¡Gracias!</h3>
               <p>Recibimos tu consulta y te escribimos a tu email.</p>
             </div>
           ) : (
             <div className={styles.pantalla} key={actual.campo}>
-              <small>Paso {paso + 1} de {pasos.length}</small>
-              <h3>{actual.titulo}</h3>
+              <small id="consulta-paso">Paso {paso + 1} de {pasos.length}</small>
+              <h3 tabIndex={-1} ref={tituloPaso} aria-describedby="consulta-paso">{actual.titulo}</h3>
               {actual.campo === 'necesidad' ? (
                 <div
                   className={styles.opciones}
@@ -273,23 +283,23 @@ export default function Formulario() {
               ) : actual.campo === 'mensaje' ? (
                 <textarea {...propsMovil} rows={3} />
               ) : (
-                <input {...propsMovil} type={actual.type} autoComplete={actual.autoComplete} />
+                <input {...propsMovil} type={actual.type} autoComplete={actual.autoComplete} required />
               )}
-              <div className={styles.errorMovil} id="error-consulta-movil">{errorMovil && '⚠ ' + error.mensaje}</div>
+              <div className={styles.errorMovil} id="error-consulta-movil" role="alert">{errorMovil && '⚠ ' + error.mensaje}</div>
               {actual.campo === 'negocio' && <p className={styles.ayudaMovil} id="ayuda-negocio-movil">{ayudaNegocio}</p>}
             </div>
           )}
         </div>
         {estado !== 'gracias' && (
           <>
-            <button type="submit" className={styles.avanzar} data-cambia={textoAvanzar !== destinoAvanzar && !fallo} disabled={enviando} ref={botonAvanzar}>
-              {fallo ? 'Reintentar' : textoAvanzar}
-            </button>
             {fallo ? (
               <a href={enlaceCorreo} className={styles.volver}>Por email</a>
             ) : (
-              <button type="button" className={styles.volver} data-oculto={paso === 0} disabled={enviando} onClick={volver}>Volver</button>
+              <button type="button" className={styles.volver} data-oculto={paso === 0} inert={paso === 0} disabled={enviando} onClick={volver}>Volver</button>
             )}
+            <button type="submit" className={styles.avanzar} data-cambia={textoAvanzar !== destinoAvanzar && !fallo} disabled={enviando}>
+              {fallo ? 'Reintentar' : textoAvanzar}
+            </button>
           </>
         )}
       </form>
