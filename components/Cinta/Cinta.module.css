@@ -1,0 +1,39 @@
+.banda {
+  color: var(--blanco);
+  border-top: 1px solid var(--lila);
+  padding: 22px 0;
+  overflow: hidden;
+}
+
+.cinta {
+  display: flex;
+  width: max-content;
+  animation: cinta 28s linear infinite;
+}
+
+.grupo {
+  display: flex;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+  position: relative;
+  transform-origin: center;
+  transition: transform .18s ease-out;
+}
+
+.iso {
+  color: var(--blanco);
+  flex: none;
+}
+
+@keyframes cinta {
+  to { transform: translateX(-50%); }
+}
