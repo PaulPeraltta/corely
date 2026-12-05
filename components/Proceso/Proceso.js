@@ -15,11 +15,13 @@ const etapas = [
 function Linea() {
   const lista = useRef(null);
   const filas = useRef([]);
-  const [medidas, setMedidas] = useState({ alto: 0, avance: 0, visibles: 0 });
+  const [medidas, setMedidas] = useState({ alto: 0, visibles: 0 });
 
   useEffect(() => {
     const elemento = lista.current;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // La línea la llena CSS ligado al scroll; esto es solo para navegadores que no pueden.
+    const llenaCss = CSS.supports('animation-timeline: view()');
     let frame = 0;
     let activo = true;
 
@@ -33,9 +35,11 @@ function Linea() {
       const visibles = reducido.matches ? etapas.length : centros.filter(
         (centro, i) => i === 0 ? y > 0 : avance >= centro - 23
       ).length;
-      setMedidas(anterior => anterior.alto === alto && anterior.avance === avance && anterior.visibles === visibles
+      if (!llenaCss) elemento.style.setProperty('--p', alto ? avance / alto : 0);
+      // React solo vuelve a dibujar cuando cambia un número encendido o el largo.
+      setMedidas(anterior => anterior.alto === alto && anterior.visibles === visibles
         ? anterior
-        : { alto, avance, visibles });
+        : { alto, visibles });
     }
 
     function actualizar() {
@@ -61,14 +65,18 @@ function Linea() {
   }, []);
 
   return (
-    <ol role="list" className={styles.linea} ref={lista} style={{ '--via': medidas.alto + 'px', '--avance': medidas.avance + 'px' }}>
-      {etapas.map(([titulo, detalle], i) => (
-        <li key={titulo} className={styles.etapa} data-visible={i < medidas.visibles} ref={nodo => { filas.current[i] = nodo; }}>
-          <span className={styles.numero} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <div><h3>{titulo}</h3><p>{detalle}</p></div>
-        </li>
-      ))}
-    </ol>
+    <div className={styles.linea} ref={lista} style={{ '--via': medidas.alto + 'px' }}>
+      <span className={styles.via} aria-hidden="true" />
+      <span className={styles.avance} aria-hidden="true" />
+      <ol role="list">
+        {etapas.map(([titulo, detalle], i) => (
+          <li key={titulo} className={styles.etapa} data-visible={i < medidas.visibles} ref={nodo => { filas.current[i] = nodo; }}>
+            <span className={styles.numero} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{titulo}</h3><p>{detalle}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -95,7 +103,7 @@ export default function Proceso() {
   }, []);
 
   return (
-    <section id="proceso" className="sec">
+    <section id="proceso" className={`sec ${styles.seccion}`}>
       <div className="w">
         <h2 className={`h2 ${styles.titulo}`}>Cómo <em>trabajamos</em></h2>
         <p className={styles.intro}>Desde la primera charla hasta después de publicar, sabés en qué etapa estamos y qué viene.</p>

@@ -43,14 +43,44 @@
   color: var(--blanco);
 }
 
-.marcoOscuro {
-  background: var(--t6);
-  color: var(--blanco);
-  flex-direction: column;
-}
-
 .marcoBorde {
   border: 2px dashed var(--violeta);
+}
+
+/* La captura recorre el sitio de arriba abajo; se frena al apoyar el cursor o el dedo. */
+.marco:has(> .captura) {
+  container-type: size;
+}
+
+.captura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marco[data-activa] .captura {
+    animation: recorrer 10s cubic-bezier(.4, .05, .6, .95) infinite alternate;
+  }
+
+  .marco[data-activa]:hover .captura,
+  .marco[data-activa]:active .captura {
+    animation-play-state: paused;
+  }
+}
+
+/* En computadora se ven juntas: Taller Axel arranca unos segundos después. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .tarjeta:nth-child(3) .marco[data-activa] .captura {
+    animation-delay: 2.5s;
+  }
+}
+
+@keyframes recorrer {
+  0%, 3% { transform: translateY(0); }
+  97%, 100% { transform: translateY(calc(-100% + 100cqh)); }
 }
 
 .aro {
@@ -62,12 +92,86 @@
   animation: respira 9s ease-in-out infinite;
 }
 
+.perfil {
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--t1);
+  color: var(--t6);
+}
+
+.perfilFila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex: none;
+  width: 82px;
+  height: 82px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid var(--lila);
+  background: var(--blanco);
+}
+
+.avatar img {
+  /* 70%: así las esquinas del logo quedan dentro del círculo. */
+  width: 70%;
+  height: auto;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.datos strong {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--t5);
+}
+
 .numero {
   font-family: var(--titulo);
   font-weight: 800;
-  font-size: 52px;
-  color: var(--lila);
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--violeta);
   font-variant-numeric: tabular-nums;
+}
+
+.red {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.red svg {
+  width: 18px;
+  height: 18px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.grilla i {
+  height: 60px;
+  border-radius: 10px;
+  background: var(--t2);
 }
 
 .cuerpo {
@@ -163,6 +267,23 @@
 
   .pila > .tarjeta .marco {
     height: 150px;
+  }
+
+  /* En celular el perfil va sin los cuadros, con el mismo alto que las otras. */
+  .pila > .tarjeta .perfil {
+    height: auto;
+    min-height: 150px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .perfil .avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .grilla {
+    display: none;
   }
 
   .pila > .tarjeta .cuerpo {
