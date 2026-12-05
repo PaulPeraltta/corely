@@ -222,4 +222,30 @@
   entry 75% { opacity: 1; transform: none; }
   exit 5% { opacity: 1; transform: none; }
   exit 75% { opacity: 0; transform: scale(.9); }
+  exit 100% { opacity: 0; transform: scale(.9); }
+}
+
+/* Prueba ?p=6 (temporal): título fijo; las tarjetas pasan por debajo desvaneciéndose.
+   El fondo va como imagen lisa, sin color de fondo, para que Safari no lo copie. */
+@media (max-width: 760px) {
+  :global(html[data-p6]) .cab { background: linear-gradient(var(--t1), var(--t1)); }
+  :global(html[data-p6]) .mazo .pila { gap: 16px; }
+  :global(html[data-p6]) .pila > .tarjeta:nth-child(n) { position: relative; top: auto; margin: 0; transition: none; }
+}
+
+@media (max-width: 760px) {
+  @supports (animation-timeline: view()) {
+    :global(html[data-p6]) .pila > .tarjeta:nth-child(n) {
+      animation: relevoTitulo linear both;
+      animation-timeline: view(block 190px 0px);
+    }
+  }
+}
+
+@keyframes relevoTitulo {
+  entry-crossing 0% { opacity: 0; transform: scale(.9); }
+  entry-crossing 35% { opacity: 1; transform: none; }
+  exit-crossing 0% { opacity: 1; transform: none; }
+  exit-crossing 65% { opacity: 0; transform: scale(.92); }
+  exit-crossing 100% { opacity: 0; transform: scale(.92); }
 }
