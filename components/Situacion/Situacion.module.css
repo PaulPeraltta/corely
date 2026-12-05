@@ -158,6 +158,12 @@
     transition: color .3s ease;
   }
 
+  .acc > .btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+    box-shadow: none;
+  }
+
   .sig {
     display: block;
     flex: none;

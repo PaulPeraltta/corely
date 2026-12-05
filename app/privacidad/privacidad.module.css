@@ -1,0 +1,50 @@
+.pagina {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 72px) 6%;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 40px;
+}
+
+.pagina a {
+  color: var(--t4);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.pagina a:focus-visible {
+  outline: 2px solid var(--t4);
+  outline-offset: 4px;
+}
+
+.contenido {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.borrador {
+  color: var(--t4);
+  font-weight: 700;
+}
+
+.contenido h1 {
+  margin-top: 6px;
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.12;
+}
+
+.contenido h2 {
+  margin-top: 28px;
+  font-size: 20px;
+}
+
+.contenido p + p {
+  margin-top: 12px;
+}

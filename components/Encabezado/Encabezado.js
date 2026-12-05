@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from '@/components/Logo/Logo';
 import useScrollSuave from '@/hooks/useScrollSuave';
 import s from './Encabezado.module.css';
@@ -15,6 +15,7 @@ const enlaces = [
 export default function Encabezado() {
   const [menu, setMenu] = useState(false);
   const [oscura, setOscura] = useState(false);
+  const botonMenu = useRef(null);
   useScrollSuave();
 
   /* Violeta sobre las secciones claras; blanca sobre el inicio y el cierre. */
@@ -37,15 +38,26 @@ export default function Encabezado() {
   }, []);
 
   useEffect(() => {
-    const salir = (e) => { if (e.key === 'Escape') setMenu(false); };
+    if (!menu) return;
+    const salir = (e) => {
+      if (e.key !== 'Escape') return;
+      botonMenu.current?.focus();
+      setMenu(false);
+    };
     document.addEventListener('keydown', salir);
     return () => document.removeEventListener('keydown', salir);
-  }, []);
+  }, [menu]);
 
   const cerrar = () => setMenu(false);
 
   return (
-    <div className={`${s.fija} ${menu ? s.abierto : ''}`}>
+    <div
+      className={`${s.fija} ${menu ? s.abierto : ''}`}
+      onBlur={evento => {
+        if (evento.relatedTarget && !evento.currentTarget.contains(evento.relatedTarget)) cerrar();
+      }}
+    >
+      <a href="#contenido" className={s.salto}>Saltá al contenido</a>
       <div className={s.marco}>
         <div className={s.velo} aria-hidden="true" onClick={cerrar} />
         <header data-barra className={`w ${s.barra} ${oscura ? s.oscura : ''}`}>
@@ -57,11 +69,11 @@ export default function Encabezado() {
             {enlaces.map(([href, texto]) => <a key={href} href={href}>{texto}</a>)}
           </nav>
           <a className={`pill ${s.cta}`} data-btn="indigo" href="#contacto">Hablemos de tu proyecto</a>
-          <button type="button" className={s.burger} aria-label="Menú" aria-expanded={menu} aria-controls="menu-movil" onClick={() => setMenu(!menu)}>
+          <button ref={botonMenu} type="button" className={s.burger} aria-label="Menú" aria-expanded={menu} aria-controls="menu-movil" onClick={() => setMenu(!menu)}>
             <i /><i />
           </button>
         </header>
-        <nav id="menu-movil" className={s.panel} aria-label="Menú" onClick={cerrar}>
+        <nav id="menu-movil" className={s.panel} aria-label="Menú" inert={!menu} onClick={cerrar}>
           {enlaces.map(([href, texto]) => <a key={href} href={href}>{texto}</a>)}
           <a className={`pill ${s.ctaPanel}`} data-btn="indigo" href="#contacto">Hablemos de tu proyecto</a>
         </nav>

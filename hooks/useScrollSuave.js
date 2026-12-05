@@ -13,12 +13,19 @@ export default function useScrollSuave() {
     };
     const alTocar = (e) => {
       const a = e.target.closest?.('a[href^="#"]');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const id = a.getAttribute('href').slice(1);
       const destino = id === 'top' ? null : document.getElementById(id);
       if (id !== 'top' && !destino) return;
       e.preventDefault();
       parar();
+      if (e.detail === 0) {
+        const titulo = (destino ?? document.querySelector('main'))?.querySelector('h1, h2');
+        if (titulo) {
+          titulo.tabIndex = -1;
+          titulo.focus({ preventScroll: true });
+        }
+      }
       const de = window.scrollY;
       const hasta = destino
         ? Math.min(
