@@ -197,3 +197,11 @@
   :global(html[data-p3]) .mazo .pila { margin-top: 24px; gap: 16px; }
   :global(html[data-p3]) .pila > .tarjeta:nth-child(n) { position: relative; top: auto; margin: 0; }
 }
+
+/* Prueba ?p=4 (temporal): mismo apilado, sin sticky */
+@media (max-width: 760px) {
+  .mazo[data-apilado] .cab { position: relative; top: auto; }
+  .mazo[data-apilado] .pila > .tarjeta:nth-child(n) { position: relative; top: auto; transition: none; }
+  .mazo[data-apilado] .pila > .tarjeta:nth-child(2) { z-index: 1; }
+  .mazo[data-apilado] .pila > .tarjeta:nth-child(3) { z-index: 2; }
+}

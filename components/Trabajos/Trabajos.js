@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import s from './Trabajos.module.css';
+import useApilado from '@/hooks/useApilado';
 
 export default function Trabajos() {
   const [n, setN] = useState(3400);
   const countRef = useRef(null);
+  const mazoRef = useRef(null);
+  useApilado(mazoRef);
 
   useEffect(() => {
     const el = countRef.current;
@@ -41,7 +44,7 @@ export default function Trabajos() {
   return (
     <section id="trabajos" className={`sec ${s.seccion}`}>
       <div className="w">
-        <div className={s.mazo}>
+        <div className={s.mazo} ref={mazoRef}>
           <div className={s.cab}>
             <h2 className="h2">
               Lo que ya <em>hicimos</em>
