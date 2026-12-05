@@ -24,28 +24,36 @@ export default function useApilado(ref) {
       el.getAnimations().filter((a) => a.id === 'apilado').forEach((a) => a.cancel());
     };
 
-    // Posición en la página sin contar lo que ya se haya movido la pieza.
-    const medir = (el, caja, tope) => {
-      const r = el.getBoundingClientRect();
-      const movido = new DOMMatrix(getComputedStyle(el).transform).m42;
-      const arriba = r.top - movido;
-      const margen = parseFloat(getComputedStyle(el).marginBottom);
-      const libre = Math.max(0, caja.getBoundingClientRect().bottom - (arriba + r.height + margen));
-      return { arriba, libre, desde: arriba + window.scrollY - tope };
+    // offsetTop da la posición de diseño: no depende de cuánto se haya movido la pieza.
+    const enPagina = (el) => {
+      let y = 0;
+      for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+      return y;
     };
+    const medir = (el, caja, tope) => {
+      const arriba = enPagina(el);
+      const margen = parseFloat(getComputedStyle(el).marginBottom);
+      const libre = Math.max(0, enPagina(caja) + caja.offsetHeight - (arriba + el.offsetHeight + margen));
+      return { arriba, libre, desde: arriba - tope };
+    };
+    const anterior = new Map();
 
     const pintar = () => {
       raf = 0;
       for (const [el, caja, tope] of piezas) {
-        if (!movil.matches) { soltar(el); continue; }
+        if (!movil.matches) { soltar(el); anterior.delete(el); continue; }
         const { arriba, libre, desde } = medir(el, caja, tope);
         if (nativo) {
+          // Rehacer la animación sin necesidad (la barra de Safari cambia el alto) produce saltos.
+          const clave = `${desde}|${libre}`;
+          if (anterior.get(el) === clave) continue;
+          anterior.set(el, clave);
           el.style.setProperty('--recorrido', `${libre}px`);
           el.style.animation = 'apilar linear both';
           el.style.animationTimeline = 'scroll(root)';
           el.style.animationRange = `${desde}px ${desde + libre}px`;
         } else {
-          el.style.transform = `translateY(${Math.max(0, Math.min(tope - arriba, libre))}px)`;
+          el.style.transform = `translateY(${Math.max(0, Math.min(tope + window.scrollY - arriba, libre))}px)`;
         }
       }
     };
