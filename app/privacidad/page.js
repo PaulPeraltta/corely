@@ -5,7 +5,7 @@ import styles from './privacidad.module.css';
 export const metadata = {
   title: 'Privacidad | Corely',
   description: 'Cómo usa Corely los datos de tu consulta y cómo podés ejercer tus derechos.',
-  robots: { index: false },
+  alternates: { canonical: '/privacidad' },
 };
 
 const email = 'studiocorely@gmail.com';
@@ -20,8 +20,13 @@ export default function Privacidad() {
         <Link href="/" prefetch={false}>Volvé al inicio</Link>
       </header>
       <main className={styles.contenido}>
-        <p className={styles.borrador}>Borrador</p>
         <h1>Política de privacidad</h1>
+
+        <h2>Quién es responsable</h2>
+        <p>
+          Pablo Peralta (Corely), San Miguel, Buenos Aires, Argentina.
+          Contacto: <a href={`mailto:${email}`}>{email}</a>.
+        </p>
 
         <h2>Qué datos te pedimos</h2>
         <p>
@@ -37,6 +42,13 @@ export default function Privacidad() {
           casilla a través de un servicio de correo. Está previsto usar Resend.
         </p>
         <p>El sitio está alojado en Vercel. El sitio no configura cookies ni herramientas de analítica.</p>
+
+        <h2>Cuánto tiempo los guardamos</h2>
+        <p>
+          Si no llegás a contratarnos, borramos tu consulta a los 12 meses del último contacto.
+          Si pasás a ser cliente, conservamos tus datos mientras dure la relación. En cualquier
+          caso, podés pedirnos antes que los borremos.
+        </p>
 
         <h2>Tus derechos</h2>
         <p>
