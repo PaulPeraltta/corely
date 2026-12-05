@@ -285,3 +285,8 @@
     top: 238px;
   }
 }
+
+/* Celular: el aro queda entero por arriba y sale solo por el costado. */
+@media (max-width: 760px) {
+  .aroFondo { top: 104px; right: -250px; }
+}

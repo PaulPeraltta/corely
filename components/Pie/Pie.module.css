@@ -15,7 +15,12 @@
 .isotipo { color: var(--violeta); position: absolute; right: -60px; bottom: -170px; pointer-events: none; }
 
 @media (max-width: 760px) {
-  .pie { margin-top: 44px; min-height: 300px; }
+  .pie { margin-top: 44px; min-height: 270px; }
   .enlaces { gap: 16px; }
-  .isotipo { width: 290px; height: 290px; right: -95px; bottom: -120px; }
+  .isotipo { width: 170px; height: 170px; right: -52px; bottom: 22px; }
+}
+
+/* En pantallas muy angostas el isotipo va debajo de los botones. */
+@media (max-width: 359px) {
+  .pie { min-height: 320px; }
 }
