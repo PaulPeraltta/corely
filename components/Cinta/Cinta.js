@@ -66,7 +66,7 @@ export default function Cinta() {
       const x = mx - cinta.getBoundingClientRect().left;
       const d = items.map((el) => {
         const w = el.offsetWidth - 28;
-        const c = el.offsetLeft + el.parentNode.offsetLeft - cinta.offsetLeft + w / 2;
+        const c = el.offsetLeft + el.parentNode.offsetLeft + w / 2;
         const k = Math.min(1, Math.abs(x - c) / 300);
         const sc = 1 + 0.3 * Math.pow(Math.cos((k * Math.PI) / 2), 2);
         return { sc, extra: w * (sc - 1) };

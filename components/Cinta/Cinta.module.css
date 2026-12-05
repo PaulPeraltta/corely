@@ -11,11 +11,13 @@
 .cinta {
   display: flex;
   width: max-content;
+  position: relative;
   animation: cinta 28s linear infinite;
 }
 
 .grupo {
   display: flex;
+  position: relative;
 }
 
 .item {

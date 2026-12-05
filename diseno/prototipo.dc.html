@@ -232,6 +232,7 @@ section#problema,section#ayuda,section#trabajos,section#proceso{padding-bottom:2
 @media (max-width:480px){.abanico{height:450px!important}.abanico .c3{left:auto;right:0;top:238px}}
 .abanico .c3{animation-name:abanico-web;animation-duration:9.5s;animation-delay:-1s!important}
 @keyframes abanico-web{50%{transform:rotate(3deg) translate(-5px,9px)}}
+.banda .cinta,.banda .cinta>div{position:relative}
 </style>
 </helmet>
 <div class="r" id="top">
@@ -602,7 +603,7 @@ function lupa(banda){
  const cinta=banda.querySelector('.cinta'),items=[...cinta.querySelectorAll('span')];
  let mx=null,raf=0;
  const pintar=()=>{if(mx===null||!banda.isConnected){raf=0;return;}const x=mx-cinta.getBoundingClientRect().left;
-  const d=items.map(el=>{const w=el.offsetWidth-28,c=el.offsetLeft+el.parentNode.offsetLeft-cinta.offsetLeft+w/2,k=Math.min(1,Math.abs(x-c)/300),s=1+.3*Math.pow(Math.cos(k*Math.PI/2),2);return {s,extra:w*(s-1)};});
+  const d=items.map(el=>{const w=el.offsetWidth-28,c=el.offsetLeft+el.parentNode.offsetLeft+w/2,k=Math.min(1,Math.abs(x-c)/300),s=1+.3*Math.pow(Math.cos(k*Math.PI/2),2);return {s,extra:w*(s-1)};});
   const total=d.reduce((a,b)=>a+b.extra,0);let antes=0;
   items.forEach((el,i)=>{el.style.transform='translateX('+(antes+d[i].extra/2-total/2)+'px) scale('+d[i].s+')';antes+=d[i].extra;});
   raf=requestAnimationFrame(pintar);};
