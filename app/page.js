@@ -5,7 +5,6 @@ import Situacion from '@/components/Situacion/Situacion';
 import Ayuda from '@/components/Ayuda/Ayuda';
 import Trabajos from '@/components/Trabajos/Trabajos';
 import Proceso from '@/components/Proceso/Proceso';
-import PorQue from '@/components/PorQue/PorQue';
 import Contacto from '@/components/Contacto/Contacto';
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
         <Ayuda />
         <Trabajos />
         <Proceso />
-        <PorQue />
         <Contacto />
       </main>
     </div>
