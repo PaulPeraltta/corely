@@ -1,4 +1,7 @@
 // Recibe el formulario y lo manda por Resend. La clave vive solo en el servidor.
+import { correoConsulta } from '@/lib/correoConsulta';
+import { logoCorreo } from '@/lib/logoCorreo';
+
 const destino = 'studiocorely@gmail.com';
 const remitente = 'Web Corely <consultas@corelystudio.com>';
 const necesidades = ['marketing', 'una web', 'las dos', 'no sé todavía'];
@@ -43,14 +46,8 @@ export async function POST(request) {
         from: remitente,
         to: [destino],
         reply_to: email,
-        subject: `Consulta web: ${negocio}`,
-        text: [
-          `Nombre: ${nombre}`,
-          `Negocio: ${negocio}`,
-          `Necesita: ${necesidad}`,
-          `Email: ${email}`,
-          mensaje && `Le gustaría mejorar: ${mensaje}`,
-        ].filter(Boolean).join('\n'),
+        ...correoConsulta(datos),
+        attachments: [{ filename: 'corely.png', content: logoCorreo, content_id: 'logo-corely' }],
       }),
     });
     if (!respuesta.ok) {
