@@ -185,3 +185,8 @@
     margin: 8px 0 0;
   }
 }
+
+/* Prueba ?p=2 (temporal) */
+@media (max-width: 760px) {
+  :global(html[data-p2]) .cab { position: relative; top: auto; }
+}

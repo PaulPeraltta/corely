@@ -15,6 +15,10 @@ const colores = [
 
 export default function useColorDeBarras() {
   useEffect(() => {
+    // Enlaces de prueba para Safari de iPhone: ?p=1 sin cambio de color; ?p=2 título de Trabajos suelto.
+    const prueba = new URLSearchParams(window.location.search).get('p');
+    if (prueba === '2') document.documentElement.dataset.p2 = '';
+    if (prueba === '1') return;
     let actual = '';
     const pintar = () => {
       const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
