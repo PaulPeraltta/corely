@@ -106,6 +106,7 @@ export default function Formulario() {
   async function enviar(evento, movil) {
     evento.preventDefault();
     if (enviarEnCurso.current) return;
+    const trampa = evento.currentTarget.elements.sitio_web?.value ?? '';
     const limpios = Object.fromEntries(Object.entries(datos).map(([campo, valor]) => [campo, valor.trim()]));
     const camposValidar = movil ? [actual] : pasos;
 
@@ -132,7 +133,7 @@ export default function Formulario() {
     setEnviando(true);
     setEnlaceCorreo(correo(limpios));
     try {
-      await enviarConsulta(limpios);
+      await enviarConsulta({ ...limpios, sitio_web: trampa });
       enfocarPaso.current = movil;
       setEstado(movil ? 'gracias' : 'enviado');
     } catch {
@@ -204,6 +205,7 @@ export default function Formulario() {
   return (
     <>
       <form className={styles.escritorio} noValidate onSubmit={evento => enviar(evento, false)}>
+        <input name="sitio_web" type="text" hidden tabIndex={-1} autoComplete="off" />
         <div className={styles.frase}>
           <div className={styles.renglon}>Hola, soy {entradaEscritorio(0)}<span>.</span></div>
           <div className={styles.renglon}>
@@ -251,6 +253,7 @@ export default function Formulario() {
         )}
       </form>
       <form className={styles.pasos} noValidate onSubmit={evento => enviar(evento, true)}>
+        <input name="sitio_web" type="text" hidden tabIndex={-1} autoComplete="off" />
         <div className={styles.progreso} aria-hidden="true">
           {pasos.map(({ campo }, i) => <i key={campo} data-completo={i <= paso} />)}
         </div>

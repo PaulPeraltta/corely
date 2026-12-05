@@ -37,9 +37,8 @@ export default function Privacidad() {
 
         <h2>Cómo recibimos tu consulta</h2>
         <p>
-          Por ahora, podés mandarnos la consulta desde tu app de correo a <a href={`mailto:${email}`}>{email}</a>.
-          Cuando habilitemos el envío desde el formulario, los datos llegarán a esa misma
-          casilla a través de un servicio de correo. Está previsto usar Resend.
+          Cuando enviás el formulario, tus datos llegan a nuestra casilla,
+          {' '}<a href={`mailto:${email}`}>{email}</a>, a través del servicio de correo Resend.
         </p>
         <p>El sitio está alojado en Vercel. El sitio no configura cookies ni herramientas de analítica.</p>
 
