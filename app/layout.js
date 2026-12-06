@@ -4,6 +4,8 @@ import { Lexend_Deca } from 'next/font/google'
 export const metadata = {
   title: 'Corely',
   description: 'Agencia creativa especializada en branding, redes sociales y contenido estratégico.',
+  // Versión anterior, guardada como memoria: que los buscadores no la muestren.
+  robots: { index: false, follow: false },
 };
 
 const lexend = Lexend_Deca({ 

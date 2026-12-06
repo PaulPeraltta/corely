@@ -1,26 +1,6 @@
-'use client';
-
-import { useState } from 'react';
 import styles from './Contacto.module.css';
 
 export default function Contacto() {
-  const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.id]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSuccess(true);
-    }, 1500);
-  };
-
   return (
     <section id="contacto" className={styles.section}>
       <div className={styles.layout}>
@@ -49,59 +29,11 @@ export default function Contacto() {
 
         {/* Formulario */}
         <div className="reveal reveal-delay-2">
-          <form className={styles.form} onSubmit={handleSubmit}>
-            <div className={styles.formGroup}>
-              <label htmlFor="nombre">Nombre</label>
-              <input
-                type="text"
-                id="nombre"
-                placeholder="Tu nombre completo"
-                required
-                value={form.nombre}
-                onChange={handleChange}
-              />
-            </div>
-            <div className={styles.formGroup}>
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                placeholder="tu@email.com"
-                required
-                value={form.email}
-                onChange={handleChange}
-              />
-            </div>
-            <div className={styles.formGroup}>
-              <label htmlFor="mensaje">Mensaje</label>
-              <textarea
-                id="mensaje"
-                placeholder="Contanos sobre tu proyecto y cómo podemos ayudarte..."
-                required
-                value={form.mensaje}
-                onChange={handleChange}
-              />
-            </div>
-            <button
-              type="submit"
-              className={styles.submit}
-              disabled={loading || success}
-            >
-              <span>
-                {loading ? 'Enviando...' : success ? '¡Enviado!' : 'Enviar mensaje'}
-              </span>
-              {!loading && !success && (
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                  <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </button>
-            {success && (
-              <div className={styles.successMsg}>
-                ✓ ¡Mensaje enviado! Te contactamos muy pronto.
-              </div>
-            )}
-          </form>
+          <div className={styles.form} style={{ color: "var(--white)" }}>
+            <p><strong>Esta es una versión anterior de nuestro sitio.</strong></p>
+            <p>Este formulario ya no envía mensajes. Para escribirnos, usá el sitio nuevo.</p>
+            <a className={styles.submit} style={{ textDecoration: "none" }} href="https://corelystudio.com/#contacto">Ir al sitio nuevo</a>
+          </div>
         </div>
       </div>
     </section>
