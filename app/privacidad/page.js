@@ -38,7 +38,7 @@ export default function Privacidad() {
         <h2>Cómo recibimos tu consulta</h2>
         <p>
           Cuando enviás el formulario, tus datos llegan a nuestra casilla,
-          {' '}<a href={`mailto:${email}`}>{email}</a>, a través del servicio de correo Resend.
+          {' '}<a href={`mailto:${email}`}>{email}</a>, a través del servicio de correo Resend. También te mandamos un correo para confirmarte que la recibimos.
         </p>
         <p>El sitio está alojado en Vercel y, para frenar envíos automáticos del formulario, usa Vercel BotID, que revisa datos técnicos del navegador. El sitio no configura cookies ni herramientas de analítica.</p>
 
