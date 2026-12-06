@@ -1,10 +1,8 @@
+const base = 'https://corelystudio.com';
+
 export default function sitemap() {
   return [
-    {
-      url: 'https://corelystudio.com',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
+    { url: base, changeFrequency: 'monthly', priority: 1 },
+    { url: `${base}/privacidad`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

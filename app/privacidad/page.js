@@ -3,7 +3,7 @@ import Logo from '@/components/Logo/Logo';
 import styles from './privacidad.module.css';
 
 export const metadata = {
-  title: 'Privacidad | Corely',
+  title: 'Privacidad',
   description: 'Cómo usa Corely los datos de tu consulta y cómo podés ejercer tus derechos.',
   alternates: { canonical: '/privacidad' },
 };

@@ -5,12 +5,26 @@ const lexend = Lexend_Deca({ subsets: ['latin'], weight: ['400', '700', '800'], 
 const dm = DM_Sans({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-dm' });
 const fraunces = Fraunces({ subsets: ['latin'], weight: ['600'], style: ['italic'], variable: '--font-fraunces' });
 
-const descripcion = 'Creatividad, estrategia y tecnología para hacer crecer tu negocio.';
+const titulo = 'Corely | Marketing digital y diseño web en Buenos Aires';
+const descripcion = 'Estudio creativo en Buenos Aires. Redes sociales, publicidad y páginas web para hacer crecer tu negocio. Contanos qué necesitás.';
+
+// Datos del negocio para buscadores. Sin domicilio, a pedido de la titular.
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Corely',
+  url: 'https://corelystudio.com',
+  logo: 'https://corelystudio.com/icon.png',
+  description: descripcion,
+  email: 'studiocorely@gmail.com',
+  areaServed: { '@type': 'AdministrativeArea', name: 'Buenos Aires, Argentina' },
+  address: { '@type': 'PostalAddress', addressLocality: 'San Miguel', addressRegion: 'Buenos Aires', addressCountry: 'AR' },
+};
 
 export const metadata = {
   metadataBase: new URL('https://corelystudio.com'),
   title: {
-    default: 'Corely',
+    default: titulo,
     template: '%s | Corely',
   },
   description: descripcion,
@@ -22,12 +36,12 @@ export const metadata = {
     locale: 'es_AR',
     url: 'https://corelystudio.com',
     siteName: 'Corely',
-    title: 'Corely',
+    title: titulo,
     description: descripcion,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Corely',
+    title: titulo,
     description: descripcion,
   },
 };
@@ -38,7 +52,13 @@ export const viewport = { viewportFit: 'cover' };
 export default function RootLayout({ children }) {
   return (
     <html lang="es-AR" className={`${lexend.variable} ${dm.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(negocio) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
