@@ -1,4 +1,5 @@
 // Recibe el formulario y lo manda por Resend. La clave vive solo en el servidor.
+import { checkBotId } from 'botid/server';
 import { correoConsulta } from '@/lib/correoConsulta';
 import { logoCorreo } from '@/lib/logoCorreo';
 
@@ -9,7 +10,29 @@ const largos = { nombre: 100, negocio: 150, necesidad: 20, email: 200, mensaje: 
 
 const responder = (ok, status) => Response.json({ ok }, { status });
 
+// El navegador manda de qué sitio sale el pedido: solo se acepta el propio.
+function esDelSitio(request) {
+  try {
+    return new URL(request.headers.get('origin')).host === request.headers.get('host');
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request) {
+  if (!esDelSitio(request)) return responder(false, 403);
+
+  // BotID solo puede verificar dentro de Vercel; fuera de ahí no hay con qué.
+  if (process.env.VERCEL) {
+    try {
+      const { isBot } = await checkBotId();
+      if (isBot) return responder(false, 403);
+    } catch (error) {
+      // Si la verificación falla, no se pierde la consulta: quedan las otras barreras.
+      console.error('BotID no pudo verificar:', error.name);
+    }
+  }
+
   let cuerpo;
   try {
     cuerpo = await request.json();

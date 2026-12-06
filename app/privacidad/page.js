@@ -40,7 +40,7 @@ export default function Privacidad() {
           Cuando enviás el formulario, tus datos llegan a nuestra casilla,
           {' '}<a href={`mailto:${email}`}>{email}</a>, a través del servicio de correo Resend.
         </p>
-        <p>El sitio está alojado en Vercel. El sitio no configura cookies ni herramientas de analítica.</p>
+        <p>El sitio está alojado en Vercel y, para frenar envíos automáticos del formulario, usa Vercel BotID, que revisa datos técnicos del navegador. El sitio no configura cookies ni herramientas de analítica.</p>
 
         <h2>Cuánto tiempo los guardamos</h2>
         <p>
