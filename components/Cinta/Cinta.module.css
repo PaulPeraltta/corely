@@ -1,0 +1,46 @@
+.banda {
+  color: var(--blanco);
+  border-top: 1px solid var(--lila);
+  padding: 22px 0;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cinta {
+  display: flex;
+  width: max-content;
+  position: relative;
+  animation: cinta 28s linear infinite;
+}
+
+.grupo {
+  display: flex;
+  position: relative;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+  position: relative;
+  transform-origin: center;
+  transition: transform .18s ease-out;
+}
+
+.iso {
+  color: var(--blanco);
+  flex: none;
+}
+
+@keyframes cinta {
+  to { transform: translateX(-50%); }
+}

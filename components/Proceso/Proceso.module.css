@@ -1,113 +1,132 @@
-.section {
-  padding: 7rem 4rem;
-  background: var(--black);
-  color: var(--white);
-  position: relative;
-  overflow: hidden;
-}
+.titulo { color: var(--violeta); }
+.intro { font-size: 17px; margin: 14px 0 0; max-width: 620px; }
 
-.section::before {
-  content: 'CORELY';
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: 20vw;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.02);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  pointer-events: none;
-  letter-spacing: -0.05em;
-}
-
-.section :global(.section-label) {
-  color: var(--lila);
-}
-
-.section :global(.section-label)::before {
-  background: var(--lila);
-}
-
-.section :global(.section-title) {
-  color: var(--white);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5px;
-  margin-top: 4rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  overflow: hidden;
+.pasos {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  align-items: stretch;
+  height: 400px;
 }
 
 .paso {
-  background: rgba(255, 255, 255, 0.02);
-  padding: 2.5rem;
-  position: relative;
-  transition: background 0.3s;
-  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 0;
+  cursor: pointer;
+  border-radius: 48px;
+  background: var(--t2);
+  color: var(--negro);
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--texto);
+  transition: flex-grow .5s ease, background .3s, border-radius .3s;
 }
 
-.paso:hover {
-  background: rgba(109, 68, 251, 0.32);
+.num { font: 800 24px var(--titulo); }
+.nombre { font: 700 15px var(--titulo); writing-mode: vertical-rl; transform: rotate(180deg); }
+.paso[aria-pressed="false"] .nombre { white-space: nowrap; }
+.paso[aria-pressed="true"] {
+  flex-grow: 5;
+  border-radius: 36px;
+  background: var(--violeta);
+  color: var(--blanco);
+  padding: 32px;
+  align-items: flex-start;
+  text-align: left;
+}
+.paso[aria-pressed="true"] .num { flex: none; font-size: 64px; color: var(--t2); }
+.paso[aria-pressed="true"] .nombre {
+  flex: none;
+  width: 240px;
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.detalle {
+  display: block;
+  font-size: 17px;
+  line-height: 1.55;
+  width: 240px;
+  flex: none;
+  animation: sube .45s both;
+}
+.barra {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--t4);
+  overflow: hidden;
+  margin-top: auto;
+}
+.barra span {
+  display: block;
+  height: 6px;
+  background: var(--blanco);
+  border-radius: 99px;
+  animation: barra 5s linear both;
 }
 
-.num {
-  font-family: var(--font-display);
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: rgba(109, 68, 251, 0.2);
-  line-height: 1;
-  margin-bottom: 0.75rem;
-  transition: color 0.3s;
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes barra { from { width: 0; } to { width: 100%; } }
+
+@media (min-width: 1100px) {
+  .detalle, .paso[aria-pressed="true"] .nombre { width: 340px; }
+  .pasos { height: 340px; }
 }
 
-.paso:hover .num {
-  color: rgba(109, 68, 251, 0.5);
-}
-
-.paso h3 {
-  font-family: var(--font-lexend);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.6rem;
-  color: var(--white);
-}
-
-.paso p {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-@media (max-width: 1024px) {
-  .section {
-    padding: 5rem 2rem;
+.linea { display: none; }
+@media (max-width: 760px) {
+  .pasos { display: none; }
+  .linea { display: block; margin: 24px 0 0; position: relative; }
+  .linea ol { list-style: none; margin: 0; padding: 0; }
+  .via, .avance { position: absolute; left: 21px; top: 22px; width: 3px; height: var(--via); border-radius: 3px; }
+  .via { background: var(--t2); }
+  /* Se estira (no cambia de alto): así el celular no recalcula la página al bajar. */
+  .avance { background: var(--violeta); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .etapa { position: relative; z-index: 1; display: flex; gap: 16px; padding-bottom: 34px; }
+  .etapa:last-child { padding-bottom: 0; }
+  .numero {
+    display: flex;
+    flex: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--t2);
+    color: var(--negro);
+    align-items: center;
+    justify-content: center;
+    font: 700 14px var(--titulo);
+    transition: background .35s, color .35s, transform .35s;
   }
+  .etapa > div { opacity: .4; transform: translateX(8px); transition: opacity .4s, transform .4s; }
+  .etapa[data-visible="true"] .numero { background: var(--violeta); color: var(--blanco); transform: scale(1.08); }
+  .etapa[data-visible="true"] > div { opacity: 1; transform: none; }
+  .linea h3 { font: 700 18px var(--titulo); margin: 2px 0 0; }
+  .linea p { font-size: 15px; line-height: 1.5; margin: 6px 0 0; }
+}
 
-  .grid {
-    margin-top: 2rem;
-  }
-
-  .paso {
-    padding: 1.5rem;
-  }
-
-  .num {
-    font-size: 2.5rem;
+/* La línea sigue al dedo sin JavaScript: avanza mientras la guía cruza el 62% de la pantalla. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Con "hidden" la sección cuenta como caja de scroll y la línea no avanza. */
+    section.seccion { overflow: clip; }
+    .linea { timeline-scope: --recorrido; }
+    .via { view-timeline-name: --recorrido; view-timeline-inset: 62% 38%; }
+    .avance { animation: llenar linear both; animation-timeline: --recorrido; animation-range: cover; }
   }
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 4rem 1.5rem;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .avance { transform: none; }
 }
+
+@keyframes llenar { from { transform: scaleY(0); } to { transform: scaleY(1); } }

@@ -1,0 +1,234 @@
+.titulo {
+  color: var(--violeta);
+}
+
+.intro {
+  font-size: 17px;
+  margin: 14px 0 36px;
+}
+
+.rejilla {
+  align-items: stretch;
+}
+
+.lista {
+  flex: 1 1 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acc {
+  display: flex;
+  flex-direction: column;
+}
+
+.acc > .btn {
+  text-align: left;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  padding: 22px 30px;
+  background: var(--t2);
+  color: var(--negro);
+  transition: background-color .6s ease, color .6s ease;
+}
+
+.acc.on > .btn {
+  background: var(--violeta);
+  color: var(--blanco);
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .acc > .btn[aria-pressed="false"]:hover {
+    background: var(--t3);
+  }
+}
+
+.sol,
+.sig {
+  display: none;
+}
+
+.respuesta {
+  flex: 1 1 440px;
+  background: var(--violeta);
+  color: var(--blanco);
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  padding: 40px;
+}
+
+.aro {
+  width: 300px;
+  height: 300px;
+  right: -110px;
+  bottom: -110px;
+  border: 40px solid var(--lila);
+  animation: respira 9s ease-in-out infinite;
+}
+
+.rtas {
+  display: grid;
+  position: relative;
+}
+
+.rta {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px);
+  visibility: hidden;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s .25s;
+}
+
+.rta.on {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity .5s ease .22s, transform .6s cubic-bezier(.2, .7, .3, 1) .22s, visibility 0s;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--blanco);
+  color: var(--violeta);
+  border-radius: 99px;
+  padding: 7px 16px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rtaTitulo {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-top: 20px;
+}
+
+.rtaTexto {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 380px;
+  margin: 17px 0;
+}
+
+.nota {
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+
+@keyframes respira {
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 760px) {
+  .respuesta {
+    display: none;
+  }
+
+  .acc {
+    background: var(--t2);
+    border-radius: 28px;
+    overflow: hidden;
+    transition: background-color .3s ease .25s;
+  }
+
+  .acc.on {
+    background: var(--violeta);
+    transition: background-color .3s ease;
+  }
+
+  .acc > .btn {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border-radius: 28px;
+    padding: 18px 24px;
+    font-size: 17px;
+    transition: color .3s ease .25s;
+  }
+
+  .acc.on > .btn {
+    background: transparent;
+    color: var(--blanco);
+    transition: color .3s ease;
+  }
+
+  .acc > .btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+    box-shadow: none;
+  }
+
+  .sig {
+    display: block;
+    flex: none;
+    font-size: 22px;
+  }
+
+  .sig::before {
+    content: "+";
+  }
+
+  .acc.on .sig::before {
+    content: "\2212";
+  }
+
+  .sol {
+    display: grid;
+    grid-template-rows: 0fr;
+    color: var(--blanco);
+    visibility: hidden;
+    transition: grid-template-rows .45s cubic-bezier(.45, .05, .35, 1), visibility 0s .45s;
+  }
+
+  .sol > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .acc.on .sol {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .45s cubic-bezier(.45, .05, .35, 1), visibility 0s;
+  }
+
+  .adentro {
+    margin: 0 24px;
+    padding: 18px 0 22px;
+    border-top: 1px solid var(--lila);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .acc.on .adentro {
+    opacity: 1;
+    transition: opacity .4s ease .15s;
+  }
+
+  .serv {
+    display: inline-block;
+    background: var(--blanco);
+    color: var(--violeta);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .adentro h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 14px 0 0;
+  }
+
+  .adentro p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 10px 0 0;
+  }
+}

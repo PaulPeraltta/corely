@@ -1,32 +1,29 @@
-'use client';
-
-import Navbar from '@/components/Navbar/Navbar';
-import Hero from '@/components/Hero/Hero';
-import Sobre from '@/components/Sobre/Sobre';
-import Servicios from '@/components/Servicios/Servicios';
+import Encabezado from '@/components/Encabezado/Encabezado';
+import Inicio from '@/components/Inicio/Inicio';
+import Cinta from '@/components/Cinta/Cinta';
+import Situacion from '@/components/Situacion/Situacion';
+import Ayuda from '@/components/Ayuda/Ayuda';
+import Trabajos from '@/components/Trabajos/Trabajos';
 import Proceso from '@/components/Proceso/Proceso';
-import Diferenciador from '@/components/Diferenciador/Diferenciador';
-import Portfolio from '@/components/Portfolio/Portfolio';
 import Contacto from '@/components/Contacto/Contacto';
-import Footer from '@/components/Footer/Footer';
-import useScrollReveal from '@/hooks/useScrollReveal';
+
+export const viewport = { themeColor: '#6D44FB', viewportFit: 'cover' };
 
 export default function Home() {
-  useScrollReveal();
-
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Sobre />
-        <Servicios />
+    <div className="pagina" id="top">
+      <Encabezado />
+      <main id="contenido">
+        <div id="portada" style={{ background: 'var(--violeta)' }}>
+          <Inicio />
+          <Cinta />
+        </div>
+        <Situacion />
+        <Ayuda />
+        <Trabajos />
         <Proceso />
-        <Diferenciador />
-        {/* <Portfolio /> */}
         <Contacto />
       </main>
-      <Footer />
-    </>
+    </div>
   );
 }

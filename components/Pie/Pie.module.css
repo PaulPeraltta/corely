@@ -1,0 +1,26 @@
+.pie { position: relative; min-height: 340px; margin-top: 80px; border-top: 1px solid var(--t4); padding-top: 36px; }
+.enlaces { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.logo { height: auto; aspect-ratio: 2991 / 864; }
+.enlaces nav { display: flex; gap: 10px; flex-wrap: wrap; }
+.enlaces a {
+  border: 2px solid var(--lila);
+  border-radius: 99px;
+  padding: 10px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: background .25s;
+}
+.enlaces a:hover, .enlaces a:focus-visible { background: var(--t4); }
+.legal { position: absolute; left: 0; bottom: 4px; z-index: 2; display: flex; gap: 24px; font-size: 13px; }
+.isotipo { color: var(--violeta); position: absolute; right: -60px; bottom: -170px; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .pie { margin-top: 44px; min-height: 270px; }
+  .enlaces { gap: 16px; }
+  .isotipo { width: 170px; height: 170px; right: -52px; bottom: 22px; }
+}
+
+/* En pantallas muy angostas el isotipo va debajo de los botones. */
+@media (max-width: 359px) {
+  .pie { min-height: 320px; }
+}
